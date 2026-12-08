@@ -7,12 +7,12 @@ const inventory = defaultState().inventory;
 const product = (id: string) => inventory.find((item) => item.id === id)!;
 
 describe("store footer", () => {
-  it("shows the Mashy Ltd credit link at the footer", () => {
+  it("shows the mashydigital credit link at the footer", () => {
     render(<Footer />);
-    const creditLink = screen.getByRole("link", { name: "Website by Mashy Ltd" });
+    const creditLink = screen.getByRole("link", { name: "Website by mashydigital" });
     expect(creditLink).toHaveAttribute(
       "href",
-      "https://wa.me/263785253220?text=Hi%20Mashy%20Ltd!%20I%20saw%20the%20Johnny%20Tech%20website%20and%20would%20like%20one%20for%20my%20business.",
+      "https://wa.me/263785253220?text=Hi%20Mashydigital!%20I%20saw%20the%20Mashydigital%20website%20and%20would%20like%20one%20for%20my%20business.",
     );
     expect(creditLink).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByRole("link", { name: /WhatsApp:/ })).toHaveAttribute(

@@ -6,20 +6,20 @@ import { PhoneMockup, ProductCard } from "@/components/Shell";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare" },
+      { title: "Mashydigital | Authentic iPhones, Samsung & iPads in Harare" },
       {
         name: "description",
         content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Mashydigital.",
       },
       {
         property: "og:title",
-        content: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare",
+        content: "Mashydigital | Authentic iPhones, Samsung & iPads in Harare",
       },
       {
         property: "og:description",
         content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Mashydigital.",
       },
     ],
   }),
@@ -55,7 +55,7 @@ function Index() {
   return (
     <main className="mx-auto max-w-6xl px-4">
       <section className="flex flex-col items-center pt-14 text-center sm:pt-20">
-        <span className="badge-glass mb-6">● Certified by Johnny Tech</span>
+        <span className="badge-glass mb-6">● Certified by Mashydigital</span>
         <div className="dynamic-island">
           <span className="pulse-dot" />
           {inventory.filter((p) => p.inStock).length} products in stock · Trade-ins open
@@ -119,7 +119,7 @@ function Index() {
       </section>
 
       <section className="mt-24">
-        <h2 className="mb-6 text-3xl font-semibold tracking-tight">Why Johnny Tech.</h2>
+        <h2 className="mb-6 text-3xl font-semibold tracking-tight">Why Mashydigital.</h2>
         <div className="grid gap-5 sm:grid-cols-3">
           {trust.map(([Icon, t, d, span]) => (
             <div key={t} className={`bento-card p-8 ${span}`}>

@@ -1,4 +1,4 @@
-# Johnny Tech iPhone Store
+# Mashydigital iPhone Store
 
 A multi-page storefront for new and certified pre-owned iPhones, with shop,
 trade-in, and inventory management pages.

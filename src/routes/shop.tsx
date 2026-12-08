@@ -7,13 +7,13 @@ import { ProductCard } from "@/components/Shell";
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Shop iPhones, iPads, Samsung & Accessories — Johnny Tech" },
+      { title: "Shop iPhones, iPads, Samsung & Accessories — Mashydigital" },
       {
         name: "description",
         content:
           "Shop iPhones, iPads, Samsung phones, MagSafe power packs, chargers, screen guards and audio accessories.",
       },
-      { property: "og:title", content: "Shop iPhones, iPads, Samsung & Accessories — Johnny Tech" },
+      { property: "og:title", content: "Shop iPhones, iPads, Samsung & Accessories — Mashydigital" },
       {
         property: "og:description",
         content: "Browse iPhones, iPads, Samsung phones and accessories.",

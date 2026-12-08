@@ -83,21 +83,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "color-scheme", content: "dark" },
-      { title: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare" },
+      { title: "Mashydigital | Authentic iPhones, Samsung & iPads in Harare" },
       {
         name: "description",
         content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Mashydigital.",
       },
-      { name: "author", content: "Johnny Tech" },
+      { name: "author", content: "Mashydigital" },
       {
         property: "og:title",
-        content: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare",
+        content: "Mashydigital | Authentic iPhones, Samsung & iPads in Harare",
       },
       {
         property: "og:description",
         content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Mashydigital.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

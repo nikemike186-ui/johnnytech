@@ -18,9 +18,9 @@ import { changeAdminPin, getAdminSession, loginAdmin, logoutAdmin } from "@/lib/
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — Johnny Tech" },
-      { name: "description", content: "Manage Johnny Tech store settings and device inventory." },
-      { property: "og:title", content: "Admin — Johnny Tech" },
+      { title: "Admin — Mashydigital" },
+      { name: "description", content: "Manage Mashydigital store settings and device inventory." },
+      { property: "og:title", content: "Admin — Mashydigital" },
       { property: "og:description", content: "Store management dashboard." },
       { name: "robots", content: "noindex" },
     ],
@@ -225,7 +225,7 @@ function Dashboard({
     setSaveError("");
     setSaveMessage("");
     void setStore(update).catch((error: unknown) => {
-      console.error("Unable to save Johnny Tech store data.", error);
+      console.error("Unable to save Mashydigital store data.", error);
       setSaveError("Changes could not be saved. Check your connection and try again.");
     });
   };

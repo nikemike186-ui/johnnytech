@@ -115,7 +115,7 @@ export async function readStore(): Promise<StoreState> {
     settings: Object.fromEntries(settings.results.map(({ key, value }) => [key, value])),
     inventory: products.results.map(({ data }) => JSON.parse(data) as unknown),
   });
-  if (!state) throw new Error("Johnny Tech store data in D1 has an invalid shape.");
+  if (!state) throw new Error("Mashydigital store data in D1 has an invalid shape.");
   return state;
 }
 
