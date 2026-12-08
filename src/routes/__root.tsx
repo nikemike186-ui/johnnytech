@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { Navbar, Footer } from "../components/Shell";
 import { StoreProvider, type StoreState } from "../lib/store";
 import { loadStore, persistStore } from "../lib/store-api";
+import { OG_IMAGE_URL, primaryDescription, SITE_URL } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -83,24 +84,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "color-scheme", content: "dark" },
-      { title: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare" },
+      { title: "Johnny Tech Electronics | Authentic iPhones, Samsung & iPads in Harare" },
       {
         name: "description",
-        content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+        content: primaryDescription,
       },
-      { name: "author", content: "Johnny Tech" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "author", content: "Johnny Tech Electronics" },
+      { property: "og:site_name", content: "Johnny Tech Electronics" },
       {
         property: "og:title",
-        content: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare",
+        content: "Johnny Tech Electronics | Authentic iPhones, Samsung & iPads in Harare",
       },
       {
         property: "og:description",
-        content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+        content: primaryDescription,
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "en_ZW" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Johnny Tech Electronics | Authentic iPhones, Samsung & iPads in Harare" },
+      { name: "twitter:description", content: primaryDescription },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
       {
@@ -113,6 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "canonical", href: `${SITE_URL}/` },
     ],
   }),
   shellComponent: RootShell,

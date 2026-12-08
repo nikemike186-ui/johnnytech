@@ -11,24 +11,54 @@ import {
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { PhoneMockup, ProductCard } from "@/components/Shell";
+import { loadStore } from "@/lib/store-api";
+import {
+  createCatalogItemListSchema,
+  createMobilePhoneStoreSchema,
+  OG_IMAGE_URL,
+  primaryDescription,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: () => loadStore(),
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare" },
+      { title: "Johnny Tech Electronics | Authentic iPhones, Samsung & iPads in Harare" },
       {
         name: "description",
-        content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+        content: primaryDescription,
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       {
         property: "og:title",
-        content: "Johnny Tech | Authentic iPhones, Samsung & iPads in Harare",
+        content: "Johnny Tech Electronics | Authentic iPhones, Samsung & iPads in Harare",
       },
       {
         property: "og:description",
-        content:
-          "Shop authentic iPhones, Samsung phones, and iPads in Harare. Enjoy a 6-month warranty, free CBD delivery, and convenient WhatsApp ordering with Johnny Tech.",
+        content: primaryDescription,
+      },
+      { property: "og:site_name", content: "Johnny Tech Electronics" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "en_ZW" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Johnny Tech Electronics | Authentic iPhones, Samsung & iPads in Harare" },
+      { name: "twitter:description", content: primaryDescription },
+      { name: "twitter:image", content: OG_IMAGE_URL },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(createMobilePhoneStoreSchema()),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(createCatalogItemListSchema(loaderData?.inventory ?? [])),
       },
     ],
   }),

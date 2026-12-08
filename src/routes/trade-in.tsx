@@ -12,6 +12,7 @@ import {
   type Product,
 } from "@/lib/store";
 import { PhoneMockup, SamsungMockup } from "@/components/Shell";
+import { OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
 type TradeInDevice = Phone | SamsungPhone;
 
@@ -56,7 +57,20 @@ export const Route = createFileRoute("/trade-in")({
         property: "og:description",
         content: "Get an online iPhone or Samsung Galaxy trade-in estimate.",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:site_name", content: "Johnny Tech Electronics" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/trade-in` },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "en_ZW" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Trade-In & Upgrade Estimator — Johnny Tech" },
+      { name: "twitter:description", content: "Get an online iPhone or Samsung Galaxy trade-in estimate." },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/trade-in` }],
   }),
   component: TradeIn,
 });

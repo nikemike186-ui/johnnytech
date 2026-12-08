@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { isDevice, useStore, type Product } from "@/lib/store";
 import { ProductCard } from "@/components/Shell";
+import { OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -18,7 +19,20 @@ export const Route = createFileRoute("/shop")({
         property: "og:description",
         content: "Browse iPhones, iPads, Samsung phones and accessories.",
       },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:site_name", content: "Johnny Tech Electronics" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/shop` },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: "en_ZW" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Shop iPhones, iPads, Samsung & Accessories — Johnny Tech" },
+      { name: "twitter:description", content: "Browse iPhones, iPads, Samsung phones and accessories." },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/shop` }],
   }),
   component: Shop,
 });
