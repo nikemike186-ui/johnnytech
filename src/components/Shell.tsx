@@ -28,6 +28,7 @@ import {
   waLink,
   buyMessage,
   formatPhoneNumber,
+  DEFAULT_WHATSAPP_NUMBER,
 } from "@/lib/store";
 
 export function Navbar() {
@@ -37,7 +38,6 @@ export function Navbar() {
     ["/", "Home"],
     ["/shop", "Shop"],
     ["/trade-in", "Trade-In"],
-    ["/admin", "Admin"],
   ] as const;
   return (
     <header className="glass-nav sticky top-0 z-50">
@@ -124,7 +124,7 @@ export function Footer() {
   const { settings } = useStore();
   return (
     <footer className="glass-nav mt-24 border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="grid gap-5 sm:grid-cols-3">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -141,23 +141,28 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="mt-6 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {settings.storeName}. Phones & accessories.
-          </p>
-          <a
-            href={waLink(settings.whatsapp, "Hello Johnny Tech!")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-foreground"
-          >
-            WhatsApp: {formatPhoneNumber(settings.whatsapp)}
-          </a>
+        <div className="mt-6 grid gap-3 border-t border-border pt-5 text-xs text-muted-foreground sm:grid-cols-2 lg:grid-cols-4 lg:items-center">
+          <p>© {new Date().getFullYear()} Jotechelectronics</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <a
+              href={waLink(settings.whatsapp, "Hello Johnny Tech!")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              WhatsApp: {formatPhoneNumber(settings.whatsapp)}
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <a href="/shop" className="transition-colors hover:text-foreground">Shop</a>
+            <a href="/trade-in" className="transition-colors hover:text-foreground">Trade-In</a>
+            <a href="/admin" className="transition-colors hover:text-foreground">Admin</a>
+          </div>
           <a
             href="https://wa.me/263785253220?text=Hi%20Mashy%20Ltd!%20I%20saw%20the%20Johnny%20Tech%20website%20and%20would%20like%20one%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground"
+            className="transition-colors hover:text-foreground lg:text-right"
           >
             Website by Mashy Ltd
           </a>
@@ -362,7 +367,6 @@ export function SamsungMockup({ model }: { model: string }) {
 }
 
 export function ProductCard({ p: first, variants }: { p: Product; variants?: Phone[] }) {
-  const { settings } = useStore();
   const [sel, setSel] = useState(first.id);
   const opts = first.category === "iphone" && variants?.length ? variants : [first];
   const p = opts.find((v) => v.id === sel) ?? first;
@@ -419,12 +423,12 @@ export function ProductCard({ p: first, variants }: { p: Product; variants?: Pho
         </div>
       )}
       <h3 className="text-lg font-semibold tracking-tight">{p.model}</h3>
-      <div className="mt-1 flex flex-wrap gap-2 text-xs">
+      <div className="mt-3 flex min-h-8 flex-wrap gap-2 text-xs">
         {phone ? (
           <>
             {p.storage && <span className="chip">{p.storage}</span>}
             {p.category === "iphone" ? (
-              <span className="chip">{p.battery}% Battery Health</span>
+              <span className="chip whitespace-nowrap">{p.battery}% Battery Health</span>
             ) : (
               <span className="chip">Samsung</span>
             )}
@@ -442,10 +446,10 @@ export function ProductCard({ p: first, variants }: { p: Product; variants?: Pho
         )}
       </div>
       <div className="mt-auto flex items-center justify-between pt-5">
-        <span className="text-xl font-semibold text-primary">${p.price.toLocaleString()}</span>
+        <span className="text-xl font-semibold tabular-nums text-primary">${p.price.toLocaleString()}</span>
         {p.inStock ? (
           <a
-            href={waLink(settings.whatsapp, buyMessage(p))}
+            href={waLink(DEFAULT_WHATSAPP_NUMBER, buyMessage(p))}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-apple text-sm"

@@ -130,13 +130,12 @@ describe("inventory", () => {
     const samsung = products.find((product) => product.category === "samsung")!;
     const ipad = products.find((product) => product.category === "ipad")!;
     const accessory = products.find((product) => product.category === "accessory")!;
-    expect(buyMessage(phone)).toContain("Battery health: 100%");
-    expect(buyMessage(samsung)).toContain("Storage: 4/64GB");
-    expect(buyMessage(samsung)).toContain("Condition: Brand New Sealed");
-    expect(buyMessage(ipad)).toContain("Connectivity: Wi-Fi");
-    expect(buyMessage(accessory)).toContain("Category: Power");
+    expect(buyMessage(phone)).toContain("(256GB, Brand New Sealed)");
+    expect(buyMessage(samsung)).toContain("(4/64GB, Brand New Sealed)");
+    expect(buyMessage(ipad)).toContain("Brand New Sealed");
+    expect(buyMessage(accessory)).toContain("(Power)");
     expect(decodeURIComponent(waLink("263 71 227 9955", buyMessage(accessory)))).toContain(
-      "Please confirm availability",
+      "Is it available?",
     );
   });
 });

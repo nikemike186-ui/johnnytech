@@ -7,6 +7,12 @@ const inventory = defaultState().inventory;
 const product = (id: string) => inventory.find((item) => item.id === id)!;
 
 describe("store footer", () => {
+  it("shows Jotechelectronics, WhatsApp, shop links, and Admin", () => {
+    render(<Footer />);
+    expect(screen.getByText(/Jotechelectronics/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Admin" })).toBeInTheDocument();
+  });
+
   it("shows the Mashy Ltd credit link at the footer", () => {
     render(<Footer />);
     const creditLink = screen.getByRole("link", { name: "Website by Mashy Ltd" });
@@ -25,10 +31,12 @@ describe("store footer", () => {
 describe("product hardware mockups", () => {
   it("uses safe new-tab attributes for product ordering links", () => {
     render(<ProductCard p={product("iphone-16-pro-max-256")} />);
-    expect(screen.getByRole("link", { name: "Buy on WhatsApp" })).toHaveAttribute(
+    const link = screen.getByRole("link", { name: "Buy on WhatsApp" });
+    expect(link).toHaveAttribute(
       "rel",
       "noopener noreferrer",
     );
+    expect(link).toHaveAttribute("href", expect.stringContaining("wa.me/263712279955"));
   });
 
   it("uses generation-specific iPhone frames and refined flagship islands", () => {

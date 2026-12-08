@@ -407,18 +407,11 @@ export const formatPhoneNumber = (number: string) => {
 export const waLink = (num: string, text: string) =>
   `https://wa.me/${num.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 export function buyMessage(product: Product): string {
-  const details = isDevice(product)
-    ? [
-        product.storage ? `Storage: ${product.storage}` : null,
-        product.category === "iphone" && product.colorName ? `Finish: ${product.colorName}` : null,
-        product.category === "ipad" ? `Connectivity: ${product.connectivity}` : null,
-        `Condition: ${conditionLabel(product.condition)}`,
-        product.category === "iphone" ? `Battery health: ${product.battery}%` : null,
-      ]
-        .filter(Boolean)
-        .join("\n")
-    : `Category: ${product.accessoryType}\nDetails: ${product.description}\nCompatible with: ${product.compatibleWith}`;
-  return `Hello Johnny Tech,\n\nI'd like to place an order:\n\nProduct: ${product.model}\n${details}\nPrice: $${product.price.toLocaleString()}\n\nPlease confirm availability and delivery options.\nThank you!`;
+  if (isDevice(product)) {
+    const storage = product.storage ? `, ${product.storage}` : "";
+    return `Hi Johnny Tech, I'm interested in the ${product.model}${storage ? ` (${storage.slice(2)}, ${conditionLabel(product.condition)})` : ` (${conditionLabel(product.condition)})`} listed at $${product.price.toLocaleString()}. Is it available?`;
+  }
+  return `Hi Johnny Tech, I'm interested in the ${product.model} (${product.accessoryType}) listed at $${product.price.toLocaleString()}. Is it available?`;
 }
 
 export const tradeInConditions = {
