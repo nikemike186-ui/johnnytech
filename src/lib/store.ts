@@ -9,8 +9,6 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 
-export const BRAND_NAME = "Mashydigital";
-
 export type Condition = "new" | "preowned";
 export interface ProductBase {
   id: string;
@@ -132,7 +130,7 @@ export function defaultState(): StoreState {
   });
   return {
     settings: {
-      storeName: BRAND_NAME,
+      storeName: "Johnny Tech",
       tagline: "Your Next Phone. New or Certified Pre-Owned.",
       whatsapp: DEFAULT_WHATSAPP_NUMBER,
     },
@@ -314,10 +312,7 @@ export function restoreState(value: unknown): StoreState | null {
     return null;
   return {
     settings: {
-      storeName:
-        settings["storeName"].trim().toLowerCase() === "johnny tech"
-          ? BRAND_NAME
-          : settings["storeName"],
+      storeName: settings["storeName"],
       tagline: settings["tagline"],
       whatsapp: settings["whatsapp"],
     },
@@ -423,7 +418,7 @@ export function buyMessage(product: Product): string {
         .filter(Boolean)
         .join("\n")
     : `Category: ${product.accessoryType}\nDetails: ${product.description}\nCompatible with: ${product.compatibleWith}`;
-  return `Hello ${BRAND_NAME},\n\nI'd like to place an order:\n\nProduct: ${product.model}\n${details}\nPrice: $${product.price.toLocaleString()}\n\nPlease confirm availability and delivery options.\nThank you!`;
+  return `Hello Johnny Tech,\n\nI'd like to place an order:\n\nProduct: ${product.model}\n${details}\nPrice: $${product.price.toLocaleString()}\n\nPlease confirm availability and delivery options.\nThank you!`;
 }
 
 export const tradeInConditions = {

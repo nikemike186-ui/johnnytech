@@ -51,9 +51,9 @@ describe("inventory", () => {
     const number = defaultState().settings.whatsapp;
     expect(number).toBe("263712279955");
     expect(formatPhoneNumber(number)).toBe("+263 71 227 9955");
-    const url = waLink(number, "Hello Mashydigital! I'd like to order.");
+    const url = waLink(number, "Hello Johnny Tech! I'd like to order.");
     expect(url).toBe(
-      "https://wa.me/263712279955?text=Hello%20Mashydigital!%20I'd%20like%20to%20order.",
+      "https://wa.me/263712279955?text=Hello%20Johnny%20Tech!%20I'd%20like%20to%20order.",
     );
   });
 

@@ -91,7 +91,7 @@ export function Navbar() {
               className="top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-2xl border-x-0 border-t border-border bg-background/95 p-5 pt-7 shadow-xl backdrop-blur-2xl md:hidden"
             >
               <SheetHeader className="mb-5 pr-10 text-left">
-                <SheetTitle>Explore Mashydigital</SheetTitle>
+                <SheetTitle>Explore Johnny Tech</SheetTitle>
                 <SheetDescription>Shop phones, accessories, and more.</SheetDescription>
               </SheetHeader>
               <div className="flex flex-col gap-2">
@@ -146,7 +146,7 @@ export function Footer() {
             © {new Date().getFullYear()} {settings.storeName}. Phones & accessories.
           </p>
           <a
-            href={waLink(settings.whatsapp, "Hello Mashydigital!")}
+            href={waLink(settings.whatsapp, "Hello Johnny Tech!")}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground"
@@ -154,12 +154,12 @@ export function Footer() {
             WhatsApp: {formatPhoneNumber(settings.whatsapp)}
           </a>
           <a
-            href="https://wa.me/263785253220?text=Hi%20Mashydigital!%20I%20saw%20the%20Mashydigital%20website%20and%20would%20like%20one%20for%20my%20business."
+            href="https://wa.me/263785253220?text=Hi%20Mashy%20Ltd!%20I%20saw%20the%20Johnny%20Tech%20website%20and%20would%20like%20one%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground"
           >
-            Website by mashydigital
+            Website by Mashy Ltd
           </a>
         </div>
       </div>

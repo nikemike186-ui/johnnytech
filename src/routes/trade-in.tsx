@@ -45,13 +45,13 @@ function catalogOptionLabel(device: TradeInDevice) {
 export const Route = createFileRoute("/trade-in")({
   head: () => ({
     meta: [
-      { title: "Trade-In & Upgrade Estimator — Mashydigital" },
+      { title: "Trade-In & Upgrade Estimator — Johnny Tech" },
       {
         name: "description",
         content:
-          "Estimate your iPhone or Samsung Galaxy trade-in value from Mashydigital catalog prices.",
+          "Estimate your iPhone or Samsung Galaxy trade-in value from Johnny Tech catalog prices.",
       },
-      { property: "og:title", content: "Trade-In & Upgrade Estimator — Mashydigital" },
+      { property: "og:title", content: "Trade-In & Upgrade Estimator — Johnny Tech" },
       {
         property: "og:description",
         content: "Get an online iPhone or Samsung Galaxy trade-in estimate.",
@@ -89,7 +89,7 @@ export function TradeIn() {
   const topUp = target ? Math.max(0, target.price - credit) : 0;
   const message =
     currentDevice && target
-      ? `Hi ${settings.storeName}! I'd like to lock in my trade-in estimate.\n\nCurrent device: ${deviceDescription(currentDevice)}\nCondition: ${tradeInConditions[condition].label}\nCurrent catalog retail price: $${currentDevice.price.toLocaleString()}\nEstimated trade-in credit: $${credit.toLocaleString()}\n\nTarget upgrade: ${deviceDescription(target)}\nNew phone retail price: $${target.price.toLocaleString()}\nEstimated top-up balance: $${topUp.toLocaleString()}\n\nI understand this is an online estimate only and the final trade-in value and top-up are subject to a physical inspection at Shop C23 Eastgate Market, Corner Robert Mugabe & Wynne Street, Harare.`
+      ? `Hi Johnny Tech! I'd like to lock in my trade-in estimate.\n\nCurrent device: ${deviceDescription(currentDevice)}\nCondition: ${tradeInConditions[condition].label}\nCurrent catalog retail price: $${currentDevice.price.toLocaleString()}\nEstimated trade-in credit: $${credit.toLocaleString()}\n\nTarget upgrade: ${deviceDescription(target)}\nNew phone retail price: $${target.price.toLocaleString()}\nEstimated top-up balance: $${topUp.toLocaleString()}\n\nI understand this is an online estimate only and the final trade-in value and top-up are subject to a physical inspection at Shop C23 Eastgate Market, Corner Robert Mugabe & Wynne Street, Harare.`
       : "";
 
   return (
@@ -97,7 +97,7 @@ export function TradeIn() {
       <header className="text-center">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Trade in. Trade up.</h1>
         <p className="mt-3 text-lg text-muted-foreground">
-          Get an estimate based on current Mashydigital catalog prices.
+          Get an estimate based on current Johnny Tech catalog prices.
         </p>
       </header>
 

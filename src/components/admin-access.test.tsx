@@ -23,7 +23,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   serverFns.loadStore.mockResolvedValue({
     settings: {
-      storeName: "Mashydigital",
+      storeName: "Johnny Tech",
       tagline: "Your Next Phone. New or Certified Pre-Owned.",
       whatsapp: "263712279955",
     },
